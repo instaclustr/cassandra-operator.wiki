@@ -1,19 +1,14 @@
-The bundled Cassandra docker image includes a slightly customised Cassandra configuration that better suited for running inside a container,
-but leaves the bulk of the configuration up to cassandra-operator.
+The bundled Cassandra docker image includes a slightly customised Cassandra configuration that better suited for running inside a container, but leaves the bulk of the configuration up to Cassandra operator.
 
-cassandra-operator automatically configures Cassandra and the JVM with (what we consider) sane defaults for the deployment,
-such as adjusting JVM heap sizes and GC strategies to values appropriate for the container resource limits.
+Cassandra operator automatically configures Cassandra and the JVM with (what we consider) sane defaults for the deployment, such as adjusting JVM heap sizes and GC strategies to values appropriate for the container resource limits.
 
-That said, different workloads require tuning the configuration to achieve best performance, and this tuning cannot be achieved automatically by the operator.
-Hence custom user configuration overrides are also supported.
-
+That being said, different workloads require to tune the configuration to achieve best performance, and this tuning cannot be achieved automatically by the operator. Hence custom user configuration overrides are also supported.
 
 ### Rack Awareness
-The operator supports rack aware Cassandra deployments and will automatically configure and manage a separate StatefulSet
-per each of the defined racks. You can also assign node placement labels to each rack, so you can leverage kubernetes fault domains or other placement
-strategies. To define racks, modify the racks object in the CRD. The operator will automatically balance replicas across your racks.
 
-> In case you do not specify any racks, all replicas will be placed to same "rack" called `rack1` and there will be no balancing done for placing the pods.
+The operator supports rack aware Cassandra deployments and will automatically configure and manage a separate `StatefulSet` per each of the defined racks. You can also assign node placement labels to each rack, so you can leverage Kubernetes fault domains or other placement strategies. To define racks, modify the racks object in the CRD. The operator will automatically balance replicas across your racks.
+
+> In case you do not specify any racks, all replicas will be placed into same "rack" called `rack1` and there will be no balancing done for placing the pods.
 
 Example yaml fragment:
 
@@ -32,8 +27,7 @@ Example yaml fragment:
 
 ### Tolerations
 
-If you tained a node or nodes for Cassandra deployment, in order to schedule pods to them, you need tolerations. Tolerations 
-are exposed into `racks` above. For example, it would look like this:
+If you tained a node or nodes for Cassandra deployment, in order to schedule pods to them, you need tolerations. Tolerations are exposed into `racks` above. For example, it would look like this:
 
 ```yaml
   racks:
@@ -51,10 +45,9 @@ are exposed into `racks` above. For example, it would look like this:
           effect: "NoSchedule"
 ``` 
 
-If you do not use rack-aware deployment, you use it anyway, you just do not now about it. The default rack is called `rack1` 
-so you would have to specify tolerations under that rack name.
+If you do not use rack-aware deployment, you use it anyway, you just do not know about it. The default rack is called `rack1` so you would have to specify tolerations under that rack name.
 
-See the full example yaml [here](../examples/example-datacenter.yaml)
+See the full example yaml [here](https://github.com/instaclustr/cassandra-operator/blob/master/examples/example-datacenter.yaml)
 
 ### Cassandra.yaml and cassandra-env.sh
 
@@ -62,14 +55,10 @@ cassandra-operator supports mounting a custom [ConfigMap](https://kubernetes.io/
 (via a [ConfigMapVolumeSource](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.11/#configmapvolumesource-v1-core)) into the Cassandra container.
 The contents of this ConfigMap will be overlaid on top the images' out-of-box defaults and operator-generated configuration.
 
-More specifically, all Cassandra and JVM configuration exists under `/etc/cassandra` inside the container (see [DirectoryLayout](directory_layout.md)).
-The specified ConfigMap volume will have its contents extracted into `/etc/cassandra` when the container starts, allowing customisation
-to the Cassandra configuration by either adding file fragments to specific directories (preferred, see below)
-or by overwriting existing files entirely.
+More specifically, all Cassandra and JVM configuration exists under `/etc/cassandra` inside the container (see [Directory Layout](https://github.com/instaclustr/cassandra-operator/wiki/Cassandra-directory-layout)).
+The specified ConfigMap volume will have its contents extracted into `/etc/cassandra` when the container starts, allowing customisation to the Cassandra configuration by either adding file fragments to specific directories (preferred, see below) or by overwriting existing files entirely.
 
-To customize the Cassandra configuration first create a ConfigMap object in the same K8s namespace as the Cassandra
-deployment, and fill it with the required configuration, where the `data` keys are arbitrary (they are referenced by the
-ConfigMapVolumeSource) and the values are the configuration files or file fragments.
+To customize the Cassandra configuration first create a ConfigMap object in the same K8s namespace as the Cassandra deployment, and fill it with the required configuration, where the `data` keys are arbitrary (they are referenced by the ConfigMapVolumeSource) and the values are the configuration files or file fragments.
 
 Then set/update the CRD attribute `userConfigMapVolumeSource` to a ConfigMapVolumeSource object that
 defines the ConfigMap key -> path mappings.
@@ -129,7 +118,7 @@ Utilising the labels used in Prometheus selector, add the following configuratio
 ```yaml
 ...
 spec:
- ...
+  ...
   prometheusSupport: true
 
 ```
