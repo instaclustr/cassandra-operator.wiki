@@ -1,5 +1,3 @@
-## Migration
-
 Migration between versions should work fine until API does not change (the spec does not 
 change its stucture). If this happens, you have to uninstall CRDs and install them again.
 Unfortunately, uninstalling your CRDs means that your resources which were started / deployed 
