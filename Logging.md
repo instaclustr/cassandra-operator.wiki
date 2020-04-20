@@ -1,5 +1,3 @@
-## Logging
-
 The logging of Cassandra process is configured according to `/etc/cassandra/logback.xml`.
 
 By default, the logging is only writing to stdout so you might inspect logs by `kubectl logs` command:
