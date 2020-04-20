@@ -21,15 +21,14 @@ are stored just on one node. If you scale that cluster down and a node which hap
 node with your auth data, you might not be able to log in.
 
 Therefore it is necessary to change you replication factor to number of nodes in a cluster and replication 
-strategy should be changed to `NetworkTopologyStrategy` (especially of your cluster has some 
-rack-awareness). After that, on each node, you should do:
+strategy should be changed to `NetworkTopologyStrategy`. After that, on each node, you should do:
 
 ```
-cqlsh>  ALTER KEYSPACE system_auth WITH replication = {'class': 'NetworkTopologyStrategy', 'test-dc-cassandra': 3};
+cqlsh>  ALTER KEYSPACE system_auth WITH replication = {'class': 'NetworkTopologyStrategy', 'test-dc': 3};
 ```
 
 In the above example, if your cluster happens to have 3 nodes, alter your `system_auth` keyspace after 
-all nodes are up like this by logging in to any node and executing the above. `test-dc-cassandra` is name of your datacenter.
+all nodes are up like this by logging in to any node and executing the above. `test-dc` is name of your datacenter.
 
 The above command only specified that from now on, your `system_auth` keyspace has different network topology 
 strategy and each piece of data will be stored three times (on three different nodes). It does not mean that 
@@ -40,13 +39,11 @@ manually like this:
 $ nodetool -h ip.of.a.pod repair -full
 ```
 
-where `ip.of.a.pod` is an IP / hostname of a respective pod in a cluster. Now if you scale your cluster down from 
-e.g. 4 nodes to just 2, you will be still able to log in without any problems.
+where `ip.of.a.pod` is an IP / hostname of a respective pod in a cluster. Now if you scale your cluster down from e.g. 4 nodes to just 2, you will be still able to log in without any problems.
 
 **You have to execute this nodetool command on every node.** 
 
-You should repeat this technique as you see it fit. If you have e.g. 5 nodes, your system_auth 
-should be replicated everywhere.
+You should repeat this technique as you see it fit. If you have e.g. 5 nodes, your `system_auth` should be replicated everywhere.
 
 ### Switching between AllowAllAuthenticator to PasswordAuthenticator
 
@@ -60,8 +57,7 @@ You can change it to classic password-based auth like the following:
 ```
 
 If you `apply` a spec again, since pods and nodes in them are still running, this change is not propagated automatically. 
-Hence, you have to _restart_ that container. We are restartring a container by invoking _restart operation_ again its Sidecar 
-container. There is HTTP server in Sidecar container which listens to various operations, `restart` being one of them.
+Hence, you have to _restart_ that container. We are restartring a container by invoking _restart operation_ again its Sidecar container. There is an HTTP server in Sidecar container which listens to various operations, `restart` being one of them. You might consult how Sidecar is working in ]separate repository](https://github.com/instaclustr/cassandra-sidecar)
 
 If an IP of a pod is 10.20.30.40, you have to `POST` the following body as `application/json` to `http://10.20.30.40:4567/operations`
 
@@ -71,10 +67,7 @@ If an IP of a pod is 10.20.30.40, you have to `POST` the following body as `appl
 }
 ```
 
-Under the hood, restarting of a container means that Cassandra node is _drained_ first and then it leaves a ring. 
-Afterwards, its process (pid 1) is killed from Sidecar calling Kubernetes' `exec` command from Sidecar against Cassandra 
-container. Once that process is killed, container exists, so it is automatically restarted by Kubernetes, but now 
-it picks up different configuration (password-based) which we applied before. 
+Under the hood, restarting of a container means that Cassandra node is _drained_ first and then it leaves a ring. Afterwards, its process (pid 1) is killed from Sidecar calling Kubernetes' `exec` command from Sidecar against Cassandra container. Once that process is killed, container exists, so it is automatically restarted by Kubernetes, but now it picks up different configuration (password-based) which we applied before. 
 
 Since we are using persistent volumes, these volumes are still there even we delete our pod so 
 if a container is restarted, it will reuse same persistent volumes were our data are. You can check that 
@@ -85,10 +78,7 @@ You might want to set it back to `false` and delete finalizers in spec so your v
 
 ## `cassandra` role
 
-The `cassandra` role is good old default role you know from 
-out-of-the-box Cassandra installation. The default password 
-is `cassandra` and it has to be specified on your logging attempts. 
-Default password should be changed etc.
+The `cassandra` role is good old default role you know from out-of-the-box Cassandra installation. The default password is `cassandra` and it has to be specified on your logging attempts. Default password should be changed etc.
 
 ## `probe` role
 
@@ -260,7 +250,7 @@ if you want to have different secrets for node-to-node and client-to-node commun
 
 ## How is CQL probe working?
 
-From Kubernetes point of view, Kubernetes has to have a way how to check if a container is up or not. This is done by _readiness probe_. In our case, it is a simple script in Cassandra container in [/usr/bin/cql-rediness-probe](https://github.com/instaclustr/cassandra-operator/blob/master/docker/cassandra/cql-readiness-probe). The logic is simple, if we are on the password authenticator, we have to log in with a password. We are using `probe` role for this. If that role 
+From Kubernetes point of view, Kubernetes has to have a way how to check if a container is up or not. This is done by _readiness probe_. In our case, it is a simple script in Cassandra container in [/usr/bin/cql-rediness-probe](https://github.com/instaclustr/cassandra-operator/blob/master/docker/cassandra/cassandra-3/cql-readiness-probe). The logic is simple, if we are on the password authenticator, we have to log in with a password. We are using `probe` role for this. If that role 
 does not exist yet, it is created as non-super-user. Check the fact that we are using `cassandra:cassandra` to create it because the probe role will be the very first CQL statement against started Cassandra and it does not matter you change this password for `cassandra` afterwards because probe role would be already created. We are also not using any SSL-like configuration for `cqlsh` command itself because this is all done transparently in `/home/cassandra/cassandra/.cqlshrc`. Be sure you have this file populated with the configuration above otherwise that probe wil fail to connect.
 
 ## SSL with Sidecar
