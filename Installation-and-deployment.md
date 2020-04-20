@@ -1,10 +1,11 @@
 ## Requirements
- - A running kubernetes cluster setup with [Persistent Volumes][storage]. We advise running 1 Cassandra pod per k8 node, and hence please plan your environment accordingly.
-  > Note: See [AKS](./providers/aks.md) notes to properly define parameters for clusters running on AKS.
+ - A running kubernetes cluster setup with [Persistent Volumes][storage]. We advise running 1 Cassandra pod per K8S node, and hence please plan your environment accordingly.
+
+  > Note: See [AKS](https://github.com/instaclustr/cassandra-operator/wiki/Providers#cassandra-operator-on-azure-kubernetes-service) notes to properly define parameters for clusters running on AKS.
  
-  > Note: See [Dynamic provisioning](persistent_volumes.md) for notes to setup the persistent volumes properly for dynamic provisioning. 
+  > Note: See [Dynamic provisioning](https://github.com/instaclustr/cassandra-operator/wiki/Storage#setting-up-persistent-volumes-for-dynamic-volume-provisioning) for notes to setup the persistent volumes properly for dynamic provisioning. 
   
-  > Note: See [Local setup](./providers/local.md) for notes on setting up a local kubernetes cluster
+  > Note: See [Local setup](https://github.com/instaclustr/cassandra-operator/wiki/Providers#minikube) for notes on setting up a local Kubernetes cluster
 
 ### Deploy the Operator
 
@@ -31,7 +32,7 @@
     ```
 ### Custom Cassandra configurations
 
-It is possible to configure Cassandra by providing custom configuration. Refer to [Custom configurations](custom-configuration.md) for options to configure your cluster.
+It is possible to configure Cassandra by providing custom configuration. Refer to [Custom configurations](https://github.com/instaclustr/cassandra-operator/wiki/Custom-configuration) for options to configure your cluster.
     
 ## Deploy a Cassandra cluster
 
@@ -51,7 +52,7 @@ It is possible to configure Cassandra by providing custom configuration. Refer t
 >       disk: 1Gi
 >       diskMedium: Memory
 >    ```
-> This configMap is already loaded into your k8 environment if you've used `deploy/bundle.yaml` to load operator's configuration.
+> This configMap is already loaded into your K8S environment if you have used `deploy/bundle.yaml` to load operator's configuration.
 
  1) Make sure to set all apropriate values and fields in the yaml `examples/example-datacenter.yaml`
  1) Deploy the cluster
@@ -194,12 +195,11 @@ from Kubernetes. You control that `EmptyDir` via field called `DummyVolume` in y
 If `DummyVolume` is not specified either, it will take defauls from config map as described above.
 
 `DummyVolume` is of type `EmptyDirVolumeSource` so you can specify there `medium` and `sizeLimit`.
-`medium` is by default empty string `""` which means it will use a directory on pod. However, you can 
+`medium` is by default empty string `""` which means it will use a directory on a pod. However, you can 
 also use `medium` as `Memory`. This means that your whole Cassandra node basically runs in memory as 
 `/var/lib/cassandra` where data are stored is actually memory mount.
 
-Using this volume type means that your data in Cassandra will live only until that pod is restarted hence it 
-might be handy for cases like performance testing or similar if you do not care about your data persistence.
+Using this volume type means that your data in Cassandra will live only until that pod is restarted or stopped hence it might be handy for cases like testing or similar if you do not care about your data persistence.
 
 Use `Memory` medium with care as the `sizeLimit` eats memory from your limits. 
 
