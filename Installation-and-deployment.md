@@ -1,5 +1,3 @@
-## Installing the Cassandra Operator
-
 ## Requirements
  - A running kubernetes cluster setup with [Persistent Volumes][storage]. We advise running 1 Cassandra pod per k8 node, and hence please plan your environment accordingly.
   > Note: See [AKS](./providers/aks.md) notes to properly define parameters for clusters running on AKS.
