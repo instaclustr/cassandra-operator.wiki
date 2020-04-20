@@ -1,4 +1,3 @@
-## Developers Guide
 ### TODO: Add environment setup, IDE setup, samples on how to run things, etc (maybe?)
 
 #### Tools setup
