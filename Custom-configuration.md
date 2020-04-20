@@ -1,5 +1,3 @@
-## Custom Cassandra Configurations
-
 The bundled Cassandra docker image includes a slightly customised Cassandra configuration that better suited for running inside a container,
 but leaves the bulk of the configuration up to cassandra-operator.
 
