@@ -1,4 +1,4 @@
-## Cassandra Directory Layout (under /etc/cassandra inside Cassandra container)
+The anatomy of Cassandra's directory Layout which is mounted under /etc/cassandra inside Cassandra container is discussed here. 
 
 #### `cassandra.yaml.d/`
 Contains YAML fragment files (`.yaml`) that will be loaded by Cassandra on startup in lexicographical order.
