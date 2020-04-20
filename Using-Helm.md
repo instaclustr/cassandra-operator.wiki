@@ -1,5 +1,3 @@
-### Helm Instructions
-
 We are using Helm 3.
 
 There are Helm charts pushed to gcr.io registry as well. We are using experimental support of [Helm registries](https://helm.sh/docs/topics/registries/).
