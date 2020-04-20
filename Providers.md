@@ -2,7 +2,7 @@ This guide explains how to deploy and use the Cassandra Operator on various prov
 
 # Cassandra Operator on Azure Kubernetes Service
 
-This guide explains how to deploy and use the Cassandra Operator on [Azure Kubernetes Service (AKS)][aks].
+This guide explains how to deploy and use the Cassandra Operator on Azure Kubernetes Service (AKS).
 
 ## Requirements
 
