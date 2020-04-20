@@ -1,6 +1,4 @@
-# Intro
-
-The cassandra-operator supports taking backups of a cluster managed by the operator and restoring those backups into a new cluster. This document outlines how to configure and manage backups and restores.
+The Cassandra operator supports taking backups of a cluster managed by the operator and restoring those backups into a new cluster. This document outlines how to configure and manage backups and restores.
 
 To backup a cluster means that the whole state of a cluster, per node, is uploaded to remote location. _The whole state_ 
 means that by default, it will upload all SSTables to some cloud destination. Currently we are supporting upload to S3, 
