@@ -9,6 +9,8 @@ To restore a cluster means that before a node is started, SSTables are downloade
 Upon restoration, we are setting _auto_bootstrap_ to _false_ and we set _initial_token_ to be equal to tokens 
 a node was running with when it was about to be backed up.
 
+Restoration of whole cluster does not mean that I can "rewind" the state on the current cluster. We can currently restore "from scratch" only. However, you might restore some keyspace / table by sending a restoration operation request to Sidecar which would restore a keyspace / table on a running node.
+
 ## Backup
 
 The very first thing you need to do in order to make a backup happen is to specify credentials for a cloud you want your SSTables to be backed up. The authentication mechanism varies across clouds. If you were to support all targets we currently provide, you would have to creat a Kubernetes _Secret_ which would look like this:
