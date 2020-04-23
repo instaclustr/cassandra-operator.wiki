@@ -131,6 +131,10 @@ secret: cloud-backup-secrets
 justCreate: true                   <----- see?
 ```
 
+### Does this mean that I can "clone" my cluster?
+
+Sure. Imagine you have a cluster of 5 nodes with data. Then you back it up. If you restore, you can restore under different cluster name, so it will effectively create completely new cluster, running in the same namespace. Hence, you have effectively cloned your whole cluster and you have exact copy of that cluster from particular date (snapshot you took).
+
 ### Can I create a backup of same CDC into same storage location with same snapshot name?
 
 No. In spite of snapshots being deleted automatically after files where uploaded, it does not make sense to upload something _twice_ under same snapshot. Why would you even want that? Rule of thumb is to include some date and time information into its name so you can return back to it in the future, referencing arbitrary snapshot.
