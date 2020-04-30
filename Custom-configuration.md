@@ -25,6 +25,10 @@ Example yaml fragment:
         failure-domain.beta.kubernetes.io/zone: europe-west1-a
 ```
 
+### nodeSelector
+
+The field called `labels` above in `racks` is a map which is eventually used as a `nodeSelector` for a pod. By this way, you can control where a pod will be scheduled.
+
 ### Tolerations
 
 If you tained a node or nodes for Cassandra deployment, in order to schedule pods to them, you need tolerations. Tolerations are exposed into `racks` above. For example, it would look like this:
