@@ -255,7 +255,7 @@ does not exist yet, it is created as non-super-user. Check the fact that we are 
 
 ## SSL with Sidecar
 
-Once you are on SSL, the interesting (or rather, quite obvious) fact is that whatever CQL request you would do against Cassandra, it will fail because it started to be secured (if you enabled client-node SSL, which is most probably the case). If you configured your Cassandra node to be on SSL, well, Sidecar has to know how to talk to Cassandra securely too. Please keep in mind that right now, the only case this configuration needs to be in place is the situation you are restring a node by calling `restart` operation above as that one internally tries to check if a node is back online by executing some CQL statement against it.
+Once you are on SSL, the interesting (or rather, quite obvious) fact is that whatever CQL request you would do against Cassandra, it will fail because it started to be secured (if you enabled client-node SSL, which is most probably the case). If you configured your Cassandra node to be on SSL, well, Sidecar has to know how to talk to Cassandra securely too. Please keep in mind that right now, the only case this configuration needs to be in place is the situation you are restarting a node by calling `restart` operation above as that one internally tries to check if a node is back online by executing some CQL statement against it.
 
 In order to achieve this, we use the following config map:
 
