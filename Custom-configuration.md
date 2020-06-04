@@ -180,6 +180,8 @@ Cassandra operator is able to run with performance optimisation, this is driven 
 another init container which sets kernel parameters which are recommended by Cassandra team. Here we show 
 relevant code snippets which should be self-explanatory.
 
+To use these features, one needs to use cassandra-performance service account which enables [these parameters](https://github.com/instaclustr/cassandra-operator/blob/master/deploy/cassandra/psp_performance.yaml#L40-L45) on K8S side:
+
 ```
 // Set disk_access_mode to 'mmap' only when user specifies `optimizeKernelParams: true`.
 if cdc.Spec.OptimizeKernelParams {
