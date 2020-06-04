@@ -57,7 +57,7 @@ You can change it to classic password-based auth like the following:
 ```
 
 If you `apply` a spec again, since pods and nodes in them are still running, this change is not propagated automatically. 
-Hence, you have to _restart_ that container. We are restarting a container by invoking _restart operation_ again its Sidecar container. There is an HTTP server in Sidecar container which listens to various operations, `restart` being one of them. You might consult how Sidecar is working in ]separate repository](https://github.com/instaclustr/cassandra-sidecar)
+Hence, you have to _restart_ that container. We are restarting a container by invoking _restart operation_ again its Sidecar container. There is an HTTP server in Sidecar container which listens to various operations, `restart` being one of them. You might consult how Sidecar is working in [separate repository](https://github.com/instaclustr/cassandra-sidecar).
 
 If an IP of a pod is 10.20.30.40, you have to `POST` the following body as `application/json` to `http://10.20.30.40:4567/operations`
 
