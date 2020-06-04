@@ -172,3 +172,55 @@ spec:
     prometheusService:
       customPrometheusAnnotation: value
 ```
+
+### Optimisation of kernel parameters
+
+Cassandra operator is able to run with performance optimisation, this is driven by a parameter in spec called
+`optimizeKernelParams` which has to be set to true. When enabled, it sets disk access mode to `mmap` and it starts 
+another init container which sets kernel parameters which are recommended by Cassandra team. Here we show 
+relevant code snippets which should be self-explanatory.
+
+```
+// Set disk_access_mode to 'mmap' only when user specifies `optimizeKernelParams: true`.
+if cdc.Spec.OptimizeKernelParams {
+    cc.DiskAccessMode = "mmap"
+}
+```
+
+```
+// Create sysctl init container only when user specifies `optimizeKernelParams: true`.
+if rctx.cdc.Spec.OptimizeKernelParams {
+    initContainers = append(initContainers, *newSysctlLimitsContainer(rctx.cdc))
+}
+```
+
+```
+func newSysctlLimitsContainer(cdc *cassandraoperatorv1alpha1.CassandraDataCenter) *corev1.Container {
+	return &corev1.Container{
+		Name:            "sysctl-limits",
+		Image:           "busybox:latest",
+		ImagePullPolicy: cdc.Spec.ImagePullPolicy,
+		SecurityContext: &corev1.SecurityContext{
+			Privileged: boolPointer(true),
+		},
+		Command: []string{"sh", "-xuec"},
+		Args: []string{
+			`sysctl -w vm.max_map_count=1048575`,
+		},
+	}
+}
+```
+
+```
+// Create C* container with capabilities required for performance tweaks only when user
+// specifies `optimizeKernelParams: true`.
+if cdc.Spec.OptimizeKernelParams {
+    container.SecurityContext = &corev1.SecurityContext{
+    Capabilities: &corev1.Capabilities{
+        Add: []corev1.Capability{
+            "IPC_LOCK",     // C* wants to mlock/mlockall
+            "SYS_RESOURCE", // permit ulimit adjustments
+        },
+    },
+}
+```
