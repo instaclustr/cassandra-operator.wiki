@@ -12,6 +12,14 @@ rather risky situation, if exercised and tried out beforehand, it should be a ro
 
 Notable changes between the versions will be summarised here:
 
+### v6.4.0
+
+* added `initImage` field into spec for init container, up to now, it was always `busybox:latest`. It defaults to this image if that field is empty.
+
+### v6.3.0
+
+* Fixed errorneous invocation of sstabls related command in /usr/bin directory in Cassandra image
+
 ### v6.2.0
 
 * Racks in the spec can contain Kubernetes' tolerations.
