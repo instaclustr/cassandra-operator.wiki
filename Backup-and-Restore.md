@@ -48,6 +48,8 @@ spec:
   datacenter: dc1
   storageLocation: "s3://cassandra-bucket"
   snapshotTag: "mySnapshotTag"
+  secret: cloud-backup-secrets
+  globalRequest: true
 secret: cloud-backup-secrets
 ````
 
@@ -102,10 +104,9 @@ spec:
   # a bunch of other configration parameters
   restore:
     backupName: test-cassandra-backup-restore-s3
-    secret: cloud-backup-secrets
 ```
 
-All CDC spec is as you are used to, it differs only on `restore`. `backupName` is, surprisingly, name of a backup. That backup object has to exist. `secret` name is name of a secret from beginning. We inject name of this secret to init container so restoration procedure will resolve all necessary credentials from Kubernetes dynamically.
+All CDC spec is as you are used to, it differs only on `restore`. `backupName` is, surprisingly, name of a backup. That backup object has to exist. There might be as well `secret` field - name of a secret from the backup spec above. We inject name of this secret to init container so restoration procedure will resolve all necessary credentials from Kubernetes dynamically. It will be automatically taken from backup spec when not specified.
 
 ### Can I change credentials in my secret?
 
@@ -129,7 +130,7 @@ spec:
   datacenter: dc1
   storageLocation: "s3://cassandra-bucket"
   snapshotTag: "mySnapshotTag"
-secret: cloud-backup-secrets
+  secret: cloud-backup-secrets
 justCreate: true                   <----- see?
 ```
 
