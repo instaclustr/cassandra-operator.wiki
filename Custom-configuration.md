@@ -49,6 +49,10 @@ If you tained a node or nodes for Cassandra deployment, in order to schedule pod
           effect: "NoSchedule"
 ``` 
 
+### Affinity
+
+You can as well specify affinity for each rack.
+
 If you do not use rack-aware deployment, you use it anyway, you just do not know about it. The default rack is called `rack1` so you would have to specify tolerations under that rack name.
 
 See the full example yaml [here](https://github.com/instaclustr/cassandra-operator/blob/master/examples/example-datacenter.yaml)
