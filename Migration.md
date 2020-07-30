@@ -12,6 +12,14 @@ rather risky situation, if exercised and tried out beforehand, it should be a ro
 
 Notable changes between the versions will be summarised here:
 
+### v6.6.0
+
+Added possibility to specify affinity for rack.
+
+### v6.5.0
+
+Rewritten backup / restore to play nicely with Sidecar 2.0. It is possible to restore a cluster from scratch from all clouds while on Sidecar 2. If you use helm, please use v6.6.0 as this one does not have CRDs in helm fully updated.
+
 ### v6.4.0
 
 * added `initImage` field into spec for init container, up to now, it was always `busybox:latest`. It defaults to this image if that field is empty.
