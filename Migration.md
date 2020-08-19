@@ -12,6 +12,10 @@ rather risky situation, if exercised and tried out beforehand, it should be a ro
 
 Notable changes between the versions will be summarised here:
 
+### v6.7.0
+
+Rewritten seed resolution to work with arbitrary cluster domains, Cassandra Helm chart comaptible with Go 1.14.
+
 ### v6.6.0
 
 Added possibility to specify affinity for rack.
