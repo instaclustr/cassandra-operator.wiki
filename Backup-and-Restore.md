@@ -57,6 +57,13 @@ First of all, notice how we are calling our backup - _test-cassandra-backup-rest
 name once we want to restore a cluster. Secondly, `cdc`, that is name of our cluster, `datacenter` and `cluster` 
 are taken from Cassandra CDC too. Notice also _storageLocation_, its prefix is _azure_ so it means that we are going to perform a backup to Azure. Next, bucket name is _stefan-cassandra-testdc-bucket_ so this will be the bucket a backup operation will upload all files to. Currently, this bucket has to exist beforehand. _snapshotTag_ follows - this is the name of a snapshot a backup procedure does. As you can imagine, if you apply this spec multiple times with different snapshots over time, you will end up with different data which reflects different state of your cluster.
 
+If your bucket does not exist, it could be automatically created, there are these fields for backup spec related to buckets:
+
+* createMissingBucket - if set to `true`, in case your bucket does not exist, it will be automatically created
+* skipBucketVerification - if set to true, we will skip checking if a bucket exists, keep in mind that if that bucket does not exist and you skip its verification, your backup fails
+* insecure - if set to `true`, the communication with a bucket, e.g with S3 or Azure will be carried out on HTTP instead on HTTPS. `insecure` is by default `false`, so all communication is by default done securely
+* metadataDirective - specific to S3 only, specifies whether the metadata is copied from the source object or replaced with metadata provided in the request, defaults to COPY.
+
 Lastly, you have to specify _secret_. Here, we reference the name of the secret created at the beginning.
 
 If you apply this CRD, you can track the progress by _getting_ or _describing_ respective resource:
