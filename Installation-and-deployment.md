@@ -46,8 +46,8 @@ It is possible to configure Cassandra by providing custom configuration. Refer t
 >       name: cassandra-operator-default-config
 >     data:
 >       nodes: "3"
->       cassandraImage: gcr.io/cassandra-operator/cassandra-3.11.6:latest
->       sidecarImage: gcr.io/cassandra-operator/cassandra-sidecar:latest
+>       cassandraImage: gcr.io/cassandra-operator/cassandra-3.11.8:latest
+>       sidecarImage: gcr.io/cassandra-operator/instaclustr-icarus:latest
 >       memory: 1Gi
 >       disk: 1Gi
 >       diskMedium: Memory
@@ -116,7 +116,7 @@ It is possible to configure Cassandra by providing custom configuration. Refer t
     ```yaml
     spec:
       replicas: 5
-      image: "gcr.io/cassandra-operator/cassandra-3.11.6:latest"
+      image: "gcr.io/cassandra-operator/cassandra-3.11.8:latest"
     ```
 
  1) Apply the size change to the cluster CR:
@@ -139,7 +139,7 @@ It is possible to configure Cassandra by providing custom configuration. Refer t
     ```yaml
     spec:
       replicas: 3
-      image: "gcr.io/cassandra-operator/cassandra:latest"
+      image: "gcr.io/cassandra-operator/cassandra-3.11.8:latest"
     ```
     Then apply the changes
     ```bash
