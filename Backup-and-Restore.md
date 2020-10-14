@@ -2,14 +2,14 @@ The Cassandra operator supports taking backups of a cluster managed by the opera
 
 To backup a cluster means that the whole state of a cluster, per node, is uploaded to remote location. _The whole state_ means that by default, it will upload all SSTables to some cloud destination. Currently we are supporting upload to S3, Azure or GCP.
 
-The backup procedure is initiated by Cassandra operator itself once you apply a backup spec to Kubernetes. The backup controller watches this CRD and it will call [Sidecar](https://github.com/instaclustr/cassandra-sidecar) of each node via HTTP where it submits a backup operation. Internally, Sidecar uses our other project - [Cassandra Backup / Restore](https://github.com/instaclustr/cassandra-backup) - via which it will take a snapshot of a node and all created SSTables are uploaded. This is happening in parallel on each node and SSTables themselves are also uploaded in parallel. SSTables are stored in a bucket for whatever cloud it might be. If a bucket does not exist, it is automatically created.
+The backup procedure is initiated by Cassandra operator itself once you apply a backup spec to Kubernetes. The backup controller watches this CRD and it will call [Icarus](https://github.com/instaclustr/instaclustr-icarus) of each node via HTTP where it submits a backup operation. Internally, Icarus uses our other project - [Instaclustr Esop](https://github.com/instaclustr/instaclustr-esop) - via which it will take a snapshot of a node and all created SSTables are uploaded. This is happening in parallel on each node and SSTables themselves are also uploaded in parallel. SSTables are stored in a bucket for whatever cloud it might be. If a bucket does not exist, it might be automatically created.
 
-To restore a cluster means that before a node is started, SSTables are downloaded from remote location where they were previously uploaded. They are downloaded into the location where Cassandra picks them up upon its start to it seems as if these files where there all the time. A restoration is done in node-by-node fashion.
+To restore a cluster means that before a node is started, SSTables are downloaded from remote location where they were previously uploaded. They are downloaded into the location where Cassandra picks them up upon its start to it seems as if these files where there all the time. A restoration is done in node-by-node fashion via _restore init container_.
 
 Upon restoration, we are setting _auto_bootstrap_ to _false_ and we set _initial_token_ to be equal to tokens 
 a node was running with when it was about to be backed up.
 
-Restoration of whole cluster does not mean that I can "rewind" the state on the current cluster. We can currently restore "from scratch" only. However, you might restore some keyspace / table by sending a restoration operation request to Sidecar which would restore a keyspace / table on a running node.
+Restoration of whole cluster does not mean that we can "rewind" the state on the current cluster. We can currently restore "from scratch" only. However, you might restore some keyspace / table by sending a restoration operation request to Sidecar which would restore a keyspace / table on a running node.
 
 ## Backup
 
@@ -140,6 +140,10 @@ spec:
   secret: cloud-backup-secrets
 justCreate: true                   <----- see?
 ```
+
+### what entities should I specify if I want to restore into new cluster?
+
+For Cassandra 3/4, you should also backup `system_schema`, you need to set this specifically otherwise a new node, upon restore, would regenerate system tables as well as `system_schema` and it would not know about your keyspaces you are trying to restores. Hence it is important to backup this keyspace explicitly, so specify it like `entities: system_schema,testks1,testks2` for example.
 
 ### Does this mean that I can "clone" my cluster?
 
